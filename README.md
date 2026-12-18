@@ -770,9 +770,49 @@ An interactive Power BI dashboard was developed to present the key findings from
 
 [Download the Power BI Dashboard](powerbi/Retailrocket_Dashboard.pbix)
 
+## 15.Machine Learning – Purchase Prediction
 
+A machine learning component was developed to predict whether an active visitor would make a purchase within the next 7 days based on their previous 30 days of activity.
 
-## 15. Project Limitations
+### Objective
+Identify potential purchasers using historical browsing, cart and transaction behaviour.
+
+### Dataset Preparation
+- Generated 15 weekly visitor snapshots.
+- Used a 30-day observation window.
+- Defined a 7-day purchase prediction window.
+- Created 8 behavioural features.
+- Target variable: `purchase_next_7_days`.
+
+### Models Developed
+1. Logistic Regression
+2. Random Forest Classifier
+
+### Model Evaluation
+
+Both models were evaluated on a chronological, held-out test period.
+
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Precision | 20.40% | 36.97% |
+| Recall | 15.71% | 16.86% |
+| F1-Score | 0.1775 | 0.2316 |
+| ROC-AUC | 0.8796 | 0.8619 |
+| PR-AUC | 0.0711 | 0.1396 |
+
+### Key Findings
+- Random Forest achieved a higher PR-AUC and F1-score.
+- Logistic Regression achieved a slightly higher ROC-AUC.
+- Days since last activity was the most influential feature in the Random Forest model.
+- Browsing and cart activity contributed important purchase-prediction signals.
+
+### Tools and Libraries
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn and Jupyter Notebook.
+
+### Limitations
+The dataset is highly imbalanced, and both models have limited recall. Predictions should therefore be treated as exploratory rather than reliable customer targeting decisions.
+
+## 16. Project Limitations
 
 The analysis has several limitations that should be considered when interpreting the findings.
 
@@ -810,7 +850,7 @@ The analysis identifies patterns and associations. It does not establish why par
 
 ---
 
-## 16. Final Conclusion
+## 17. Final Conclusion
 
 This project demonstrates how Python, pandas, and Matplotlib can be used to analyze e-commerce behavioral data and investigate customer engagement, retention, product performance, transaction records, and order trends.
 
@@ -824,7 +864,7 @@ Overall, this project demonstrates practical skills in data manipulation, explor
 
 ---
 
-## 17. Project Skills Demonstrated
+## 18. Project Skills Demonstrated
 
 * Data inspection and exploratory data analysis.
 * Data manipulation using pandas.
